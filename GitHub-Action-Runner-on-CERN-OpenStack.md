@@ -14,8 +14,6 @@ yum remove -y docker docker-client docker-client-latest docker-common docker-lat
 yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
 yum install -y docker-ce docker-ce-cli containerd.io 
 systemctl start docker
-
-# enable autocompletion
 curl \
     -L https://raw.githubusercontent.com/docker/compose/1.29.2/contrib/completion/bash/docker-compose \
     -o /etc/bash_completion.d/docker-compose
