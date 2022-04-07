@@ -10,9 +10,9 @@ yum -y groupinstall development
 yum -y install libffi-devel openssl-devel bzip2-devel json-c-devel curl-devel gcc-c++ which wget nano htop screen git cmake cmake3 boost-devel boost-python python-pip nginx httpd-tools device-mapper-persistent-data lvm2 bash-completion bash-completion-extras
 
 # docker setup
-yum remove -y docker docker-client docker-client-latest docker-common docker-latest docker-latest-logrotate docker-logrotate docker-engine
+yum -y remove docker docker-client docker-client-latest docker-common docker-latest docker-latest-logrotate docker-logrotate docker-engine
 yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
-yum install -y docker-ce docker-ce-cli containerd.io 
+yum -y install docker-ce docker-ce-cli containerd.io 
 systemctl start docker
 curl \
     -L https://raw.githubusercontent.com/docker/compose/1.29.2/contrib/completion/bash/docker-compose \
