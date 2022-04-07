@@ -24,11 +24,15 @@ firewall-cmd --permanent --add-port=80/tcp
 firewall-cmd --reload
 ```
 
-3. Create a less-privileged user `ghrunner`:
+3. Create a less-privileged user `ghrunner` and switch to it in a screen session:
 
 ```shell
 useradd ghrunner
 usermod -a -G docker ghrunner
+
+screen -S ghrunner
+su ghrunner
+cd
 ```
 
 4. Go to https://github.com/uhh-cms/analysis_playground/settings/actions/runners/new?arch=x64&os=linux and follow the instructions.
