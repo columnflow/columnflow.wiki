@@ -3,6 +3,7 @@
 2. Once setup, login as root and run
 
 ```
+# basic software stack
 yum -y update
 yum -y install yum-plugin-priorities yum-utils
 yum install -y epel-release
@@ -27,10 +28,14 @@ firewall-cmd --reload
 3. Create a less-privileged user `ghrunner` and switch to it in a screen session:
 
 ```shell
+# create the user and add docker permissions
 useradd ghrunner
 usermod -a -G docker ghrunner
 
+# create a screen session
 screen -S ghrunner
+
+# continue in the session
 su ghrunner
 cd
 ```
