@@ -5,8 +5,7 @@
 ```
 # basic software stack
 yum -y update
-yum -y install yum-plugin-priorities yum-utils
-yum install -y epel-release
+yum -y install yum-plugin-priorities yum-utils epel-release
 yum -y groupinstall development
 yum -y install libffi-devel openssl-devel bzip2-devel json-c-devel curl-devel gcc-c++ which wget nano htop screen git cmake cmake3 boost-devel boost-python python-pip nginx httpd-tools device-mapper-persistent-data lvm2 bash-completion bash-completion-extras
 
