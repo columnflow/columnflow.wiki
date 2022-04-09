@@ -7,7 +7,15 @@
 yum -y update
 yum -y install yum-plugin-priorities yum-utils epel-release
 yum -y groupinstall development
-yum -y install libffi-devel openssl-devel bzip2-devel json-c-devel curl-devel gcc-c++ which wget nano htop screen git cmake cmake3 boost-devel boost-python python-pip nginx httpd-tools device-mapper-persistent-data lvm2 bash-completion bash-completion-extras
+yum -y install gcc-c++ openssl-devel libffi-devel zlib-devel bzip2-devel json-c-devel libcurl-devel curl-devel boost-devel boost-python python-pip which wget nano htop screen cmake cmake3 nginx httpd-tools device-mapper-persistent-data lvm2 bash-completion bash-completion-extras expat expat-devel asciidoc xmlto
+
+# git setup
+wget https://github.com/git/git/archive/refs/tags/v2.35.1.tar.gz
+tar -xzf v2.35.1.tar.gz
+cd git-2.35.1
+make prefix=/usr install install-info
+cd ..
+rm -rf git-2.35.1 v2.35.1.tar.gz
 
 # docker setup
 yum -y remove docker docker-client docker-client-latest docker-common docker-latest docker-latest-logrotate docker-logrotate docker-engine
