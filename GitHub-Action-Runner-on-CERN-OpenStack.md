@@ -9,7 +9,7 @@ yum -y install yum-plugin-priorities yum-utils epel-release
 yum -y groupinstall development
 yum -y install gcc-c++ openssl-devel libffi-devel zlib-devel bzip2-devel json-c-devel libcurl-devel curl-devel boost-devel boost-python python-pip which wget nano htop screen cmake cmake3 nginx httpd-tools device-mapper-persistent-data lvm2 bash-completion bash-completion-extras expat expat-devel asciidoc xmlto
 
-# git setup
+# custom git setup since the runner requires >2.18 and it's not trivial to install >1.8.3 on CentOS 7
 wget https://github.com/git/git/archive/refs/tags/v2.35.1.tar.gz
 tar -xzf v2.35.1.tar.gz
 cd git-2.35.1
