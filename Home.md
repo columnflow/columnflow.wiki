@@ -1,6 +1,14 @@
 Current and planned task structure:
 
 ```mermaid
+  graph TD;
+      A-->B;
+      A-->C;
+      B-->D;
+      C-->D;
+```
+
+```mermaid
 flowchart TD
     A(GetDatasetLFNs)
     B(CalibrateEvents)
