@@ -78,7 +78,7 @@ graph TD
     GetDatasetLFNs --lfns--> CalibrateEvents
     CalibrateEvents -.cols.-> SelectEvents
     SelectEvents --masks--> ReduceEvents
-    SelectEvents --cols--> ReduceEvents
+    SelectEvents -.cols.-> ReduceEvents
     CalibrateEvents -.cols.-> ReduceEvents
     GetDatasetLFNs --lfns--> ReduceEvents
 
