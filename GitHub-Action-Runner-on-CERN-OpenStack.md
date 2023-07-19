@@ -47,4 +47,4 @@ su ghrunner
 cd
 ```
 
-4. Go to https://github.com/uhh-cms/analysis_playground/settings/actions/runners/new?arch=x64&os=linux and follow the instructions to register the new runner.
+4. Go to https://github.com/columnflow/columnflow/settings/actions/runners/new?arch=x64&os=linux and follow the instructions to register the new runner.
