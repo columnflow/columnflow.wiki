@@ -28,7 +28,7 @@ graph TD
     MergeHistograms(MergeHistograms)
     MergeShiftedHistograms(MergeShiftedHistograms)
     MergeMLEvaluation(MergeMLEvaluation)
-    WriteDatacards(WriteDatacards)
+    CreateDatacards(CreateDatacards)
     WritePyhfWorkspace(WritePyhfWorkspace)
     CreateYieldTable(CreateYieldTable)
     PlotVariables1D(PlotVariables1D)
@@ -66,7 +66,7 @@ graph TD
     class PlotCutflowVariables1D WF
     class PlotCutflowVariables2D WF
     class PlotCutflowVariablesPerProcess2D WF
-    class WriteDatacards WF
+    class CreateDatacards WF
     class TrainDataSwitch DEC
     class WritePyhfWorkspace TODO
     class MergeMLEvaluation WF
@@ -122,8 +122,8 @@ graph TD
     MLEvaluation ==cols==> MergeMLEvaluation
     
     %% inference
-    MergeHistograms --data hists--> WriteDatacards
-    MergeShiftedHistograms --mc hists---> WriteDatacards
+    MergeHistograms --data hists--> CreateDatacards
+    MergeShiftedHistograms --mc hists---> CreateDatacards
     MergeHistograms --data hists--> WritePyhfWorkspace
     MergeShiftedHistograms --mc hists--> WritePyhfWorkspace
 
@@ -166,7 +166,7 @@ graph TD
 
     subgraph Results1
         subgraph Inference
-            WriteDatacards
+            CreateDatacards
             WritePyhfWorkspace
         end
 
