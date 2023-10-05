@@ -70,7 +70,6 @@ graph TD
     class TrainDataSwitch DEC
     class WritePyhfWorkspace TODO
     class MergeMLEvaluation WF
-    class MergeMLEvaluation TODO
     class PlotMLResults TODO
 
     %% top part
