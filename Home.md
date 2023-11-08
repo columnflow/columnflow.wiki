@@ -23,6 +23,7 @@ graph TD
     TrainDataSwitch{Used in<br />training?}
     PrepareMLEvents(PrepareMLEvents)
     MergeMLEvents(MergeMLEvents)
+    MergeMLStats(MergeMLStats)
     MLTraining(MLTraining)
     MLEvaluation(MLEvaluation)
     MergeHistograms(MergeHistograms)
@@ -71,6 +72,7 @@ graph TD
     class WritePyhfWorkspace TODO
     class MergeMLEvaluation WF
     class PlotMLResults TODO
+    class MergeMLStats TODO
 
     %% top part
     GetDatasetLFNs --lfns--> SelectEvents
@@ -98,7 +100,7 @@ graph TD
     CreateCutflowHistograms --hists--> PlotCutflowVariables1D
     CreateCutflowHistograms --hists--> PlotCutflowVariables2D
     PlotCutflowVariables2D -.wrapper.-> PlotCutflowVariablesPerProcess2D
-    
+
     %% additional columns
     MergeReducedEvents --events--> CreateHistograms
     MergeReducedEvents --events--> UniteColumns
@@ -108,18 +110,20 @@ graph TD
     ProduceColumns -.cols.-> TrainDataSwitch
     MergeReducedEvents --events--> TrainDataSwitch
     TrainDataSwitch --yes--> PrepareMLEvents
-    PrepareMLEvents ==folds==> MergeMLEvents
-    MergeMLEvents --folds--> MLTraining
+    PrepareMLEvents ==mlcols==> MergeMLEvents
+    PrepareMLEvents ==stats==> MergeMLStats
+    MergeMLEvents --mlcols--> MLTraining
+    MergeMLStats --stats--> MLTraining
     MLTraining --model--> MLEvaluation
     TrainDataSwitch --"either<br />way"--> MLEvaluation
     MLEvaluation -.cols.-> CreateHistograms
     MLEvaluation -.cols.-> UniteColumns
-    
+
     %% merging 2
     CreateHistograms ==hists==> MergeHistograms
     MergeHistograms ==hists==> MergeShiftedHistograms
     MLEvaluation ==cols==> MergeMLEvaluation
-    
+
     %% inference
     MergeHistograms --data hists--> CreateDatacards
     MergeShiftedHistograms --mc hists---> CreateDatacards
@@ -147,6 +151,7 @@ graph TD
     subgraph ML Training
         PrepareMLEvents
         MergeMLEvents
+        MergeMLStats
         MLTraining
     end
 
