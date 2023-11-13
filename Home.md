@@ -112,8 +112,8 @@ graph TD
     TrainDataSwitch --yes--> PrepareMLEvents
     PrepareMLEvents ==mlcols==> MergeMLEvents
     PrepareMLEvents ==stats==> MergeMLStats
-    MergeMLEvents --mlcols--> MLTraining
-    MergeMLStats --stats--> MLTraining
+    MergeMLEvents -.mlcols.-> MLTraining
+    MergeMLStats -.stats.-> MLTraining
     MLTraining --model--> MLEvaluation
     TrainDataSwitch --"either<br />way"--> MLEvaluation
     MLEvaluation -.cols.-> CreateHistograms
@@ -209,7 +209,7 @@ graph TD
         class D0 DEC
     
         X1(X) -- single<br />dep. ---> Y1(Y)
-        X2(X) -. 0 to n<br />deps. ..-> Y2(Y)
+        X2(X) -. many<br />deps. ..-> Y2(Y)
         X3(X) == merges<br />many ===> Y3(Y)
     end
 ```
