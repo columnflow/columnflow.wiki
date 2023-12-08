@@ -71,8 +71,6 @@ graph TD
     class TrainDataSwitch DEC
     class WritePyhfWorkspace TODO
     class MergeMLEvaluation WF
-    class PlotMLResults TODO
-    class MergeMLStats TODO
 
     %% top part
     GetDatasetLFNs --lfns--> SelectEvents
