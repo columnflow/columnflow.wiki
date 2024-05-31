@@ -17,6 +17,7 @@ graph TD
     ReduceEvents(ReduceEvents)
     MergeReductionStats(MergeReductionStats)
     MergeReducedEvents(MergedReducedEvents)
+    ProvideReducedEvents(ProvideReducedEvents)
     ProduceColumns(ProduceColumns)
     UniteColumns(UniteColumns)
     CreateHistograms(CreateHistograms)
@@ -47,6 +48,7 @@ graph TD
     class SelectEvents WF
     class ReduceEvents WF
     class MergeReducedEvents WF
+    class ProvideReducedEvents WF
     class ProduceColumns WF
     class UniteColumns WF
     class CreateHistograms WF
@@ -73,77 +75,80 @@ graph TD
     class MergeMLEvaluation WF
 
     %% top part
-    GetDatasetLFNs --lfns--> SelectEvents
-    GetDatasetLFNs --lfns--> CalibrateEvents
-    CalibrateEvents -.cols.-> SelectEvents
-    SelectEvents --masks--> ReduceEvents
-    SelectEvents -.cols.-> ReduceEvents
-    CalibrateEvents -.cols.-> ReduceEvents
-    GetDatasetLFNs --lfns--> ReduceEvents
+    GetDatasetLFNs -- lfns --> SelectEvents
+    GetDatasetLFNs -- lfns --> CalibrateEvents
+    CalibrateEvents -. cols .-> SelectEvents
+    SelectEvents -- masks --> ReduceEvents
+    SelectEvents -. cols .-> ReduceEvents
+    CalibrateEvents -. cols .-> ReduceEvents
+    GetDatasetLFNs -- lfns --> ReduceEvents
 
     %% merging 1 left
-    SelectEvents ==stats==> MergeSelectionStats
-    MergeSelectionStats --stats--> MergeSelectionMasks
-    SelectEvents ==masks==> MergeSelectionMasks
-    SelectEvents ==cols==> MergeSelectionMasks
+    SelectEvents == stats ==> MergeSelectionStats
+    MergeSelectionStats -- stats --> MergeSelectionMasks
+    SelectEvents == masks ==> MergeSelectionMasks
+    SelectEvents == cols ==> MergeSelectionMasks
 
     %% merging 1 right
-    ReduceEvents ==sizes==> MergeReductionStats
-    MergeReductionStats --factors--> MergeReducedEvents
-    ReduceEvents ==events==> MergeReducedEvents
+    ReduceEvents == sizes ==> MergeReductionStats
+    MergeReductionStats -- factors --> MergeReducedEvents
+    ReduceEvents == events ==> MergeReducedEvents
+    ReduceEvents == "optional<br />events" ==> ProvideReducedEvents
+    MergeReducedEvents == events ==> ProvideReducedEvents
 
     %% cutflow tasks
-    MergeSelectionMasks --masks---> CreateCutflowHistograms
-    CreateCutflowHistograms --hists--> PlotCutflow
-    CreateCutflowHistograms --hists--> PlotCutflowVariables1D
-    CreateCutflowHistograms --hists--> PlotCutflowVariables2D
-    PlotCutflowVariables2D -.wrapper.-> PlotCutflowVariablesPerProcess2D
+    MergeSelectionMasks -- masks ---> CreateCutflowHistograms
+    CreateCutflowHistograms -- hists --> PlotCutflow
+    CreateCutflowHistograms -- hists --> PlotCutflowVariables1D
+    CreateCutflowHistograms -- hists --> PlotCutflowVariables2D
+    PlotCutflowVariables2D -. wrapper .-> PlotCutflowVariablesPerProcess2D
 
     %% additional columns
-    MergeReducedEvents --events--> CreateHistograms
-    MergeReducedEvents --events--> UniteColumns
-    MergeReducedEvents --events--> ProduceColumns
-    ProduceColumns -.cols.-> CreateHistograms
-    ProduceColumns -.cols.-> UniteColumns
-    ProduceColumns -.cols.-> TrainDataSwitch
-    MergeReducedEvents --events--> TrainDataSwitch
-    TrainDataSwitch --yes--> PrepareMLEvents
-    PrepareMLEvents ==mlcols==> MergeMLEvents
-    PrepareMLEvents ==stats==> MergeMLStats
-    MergeMLEvents -.mlcols.-> MLTraining
-    MergeMLStats -.stats.-> MLTraining
-    MLTraining --model--> MLEvaluation
-    TrainDataSwitch --"either<br />way"--> MLEvaluation
-    MLEvaluation -.cols.-> CreateHistograms
-    MLEvaluation -.cols.-> UniteColumns
+    ProvideReducedEvents -- events --> CreateHistograms
+    ProvideReducedEvents -- events --> UniteColumns
+    ProvideReducedEvents -- events --> ProduceColumns
+    ProduceColumns -. cols .-> CreateHistograms
+    ProduceColumns -. cols .-> UniteColumns
+    ProduceColumns -. cols .-> TrainDataSwitch
+    ProvideReducedEvents -- events --> TrainDataSwitch
+    TrainDataSwitch -- yes --> PrepareMLEvents
+    PrepareMLEvents == mlcols ==> MergeMLEvents
+    PrepareMLEvents == stats ==> MergeMLStats
+    MergeMLEvents -. mlcols .-> MLTraining
+    MergeMLStats -. stats .-> MLTraining
+    MLTraining -- model --> MLEvaluation
+    TrainDataSwitch -- "either<br />way" --> MLEvaluation
+    MLEvaluation -. cols .-> CreateHistograms
+    MLEvaluation -. cols .-> UniteColumns
 
     %% merging 2
-    CreateHistograms ==hists==> MergeHistograms
-    MergeHistograms ==hists==> MergeShiftedHistograms
-    MLEvaluation ==cols==> MergeMLEvaluation
+    CreateHistograms == hists ==> MergeHistograms
+    MergeHistograms == hists ==> MergeShiftedHistograms
+    MLEvaluation == cols ==> MergeMLEvaluation
 
     %% inference
-    MergeHistograms --data hists--> CreateDatacards
-    MergeShiftedHistograms --mc hists---> CreateDatacards
-    MergeHistograms --data hists--> WritePyhfWorkspace
-    MergeShiftedHistograms --mc hists--> WritePyhfWorkspace
+    MergeHistograms -- data hists --> CreateDatacards
+    MergeShiftedHistograms -- mc hists ---> CreateDatacards
+    MergeHistograms -- data hists --> WritePyhfWorkspace
+    MergeShiftedHistograms -- mc hists --> WritePyhfWorkspace
 
     %% tables
-    MergeHistograms --data hists----> CreateYieldTable
+    MergeHistograms -- data hists ----> CreateYieldTable
 
     %% plots
-    MergeShiftedHistograms --hists--> PlotShiftedVariables1D
-    PlotShiftedVariables1D -.wrapper.-> PlotShiftedVariablesPerProcess1D
-    MergeHistograms --hists--> PlotVariables2D
-    PlotVariables2D -.wrapper.-> PlotVariablesPerProcess2D
-    MergeHistograms --hists--> PlotVariables1D
-    MergeMLEvaluation -.cols...-> PlotMLResults
+    MergeShiftedHistograms -- hists --> PlotShiftedVariables1D
+    PlotShiftedVariables1D -. wrapper .-> PlotShiftedVariablesPerProcess1D
+    MergeHistograms -- hists --> PlotVariables2D
+    PlotVariables2D -. wrapper .-> PlotVariablesPerProcess2D
+    MergeHistograms -- hists --> PlotVariables1D
+    MergeMLEvaluation -. cols ...-> PlotMLResults
 
     subgraph Merging 1
         MergeSelectionStats
         MergeSelectionMasks
         MergeReductionStats
         MergeReducedEvents
+        ProvideReducedEvents
     end
 
     subgraph ML Training
