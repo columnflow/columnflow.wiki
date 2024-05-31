@@ -141,7 +141,7 @@ graph TD
     MergeHistograms -- hists --> PlotVariables2D
     PlotVariables2D -. wrapper .-> PlotVariablesPerProcess2D
     MergeHistograms -- hists --> PlotVariables1D
-    MergeMLEvaluation -.cols...-> PlotMLResults
+    MergeMLEvaluation -. cols ...-> PlotMLResults
 
     subgraph Merging 1
         MergeSelectionStats
@@ -211,8 +211,8 @@ graph TD
         D0 -- no --> Z0(Z)
         class D0 DEC
     
-        X1(X) -- single<br />dep. ---> Y1(Y)
-        X2(X) -. many<br />deps. ..-> Y2(Y)
+        X1(X) -- "single<br />dep." ---> Y1(Y)
+        X2(X) -. "many<br />deps" ..-> Y2(Y)
         X3(X) == merges<br />many ===> Y3(Y)
     end
 ```
