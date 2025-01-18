@@ -173,7 +173,7 @@ graph TD
         PlotCutflowVariablesPerProcess2D
     end
 
-    subgraph Plots \& tables
+    subgraph Plots & tables
         PlotShiftedVariables1D
         PlotShiftedVariablesPerProcess1D
         PlotVariables2D
