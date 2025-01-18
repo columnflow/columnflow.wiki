@@ -124,7 +124,7 @@ graph TD
     %% merging 2
     CreateHistograms == hists ==> MergeHistograms
     MergeHistograms == hists ==> MergeShiftedHistograms
-    MLEvaluation == cols =====> MergeMLEvaluation
+    MLEvaluation == cols ==> MergeMLEvaluation
 
     %% inference
     MergeHistograms -- data hists ----> CreateDatacards
@@ -133,15 +133,17 @@ graph TD
     MergeShiftedHistograms -- mc hists --> WritePyhfWorkspace
 
     %% tables
-    MergeShiftedHistograms -- hists ---> CreateYieldTable
+    MergeHistograms -- data hists ---> CreateYieldTable
+    MergeShiftedHistograms -- mc hists ---> CreateYieldTable
 
     %% plots
-    MergeShiftedHistograms -- hists ---> PlotShiftedVariables1D
+    MergeShiftedHistograms -- mc hists ---> PlotShiftedVariables1D
+    MergeHistograms -- data hists ---> PlotShiftedVariables1D
     PlotShiftedVariables1D -. wrapper .-> PlotShiftedVariablesPerProcess1D
     MergeHistograms -- hists --> PlotVariables2D
     PlotVariables2D -. wrapper .-> PlotVariablesPerProcess2D
     MergeHistograms -- hists --> PlotVariables1D
-    MergeMLEvaluation -. cols ....-> PlotMLResults
+    MergeMLEvaluation -. cols ...-> PlotMLResults
 
     subgraph Merging 1
         MergeSelectionStats
@@ -171,18 +173,15 @@ graph TD
         PlotCutflowVariablesPerProcess2D
     end
 
-    subgraph Plots
+    subgraph Plots \& tables
         PlotShiftedVariables1D
         PlotShiftedVariablesPerProcess1D
         PlotVariables2D
         PlotVariablesPerProcess2D
         PlotVariables1D
         PlotMLResults
-        
-    end
-
-    subgraph Tables
         CreateYieldTable
+        
     end
 
     subgraph Inference
