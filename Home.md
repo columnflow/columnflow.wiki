@@ -118,30 +118,30 @@ graph TD
     MergeMLStats -. stats .-> MLTraining
     MLTraining -- model --> MLEvaluation
     TrainDataSwitch -- "either<br />way" --> MLEvaluation
-    MLEvaluation -. cols .-> CreateHistograms
-    MLEvaluation -. cols .-> UniteColumns
+    MLEvaluation -. cols ..-> CreateHistograms
+    MLEvaluation -. cols ..-> UniteColumns
 
     %% merging 2
     CreateHistograms == hists ==> MergeHistograms
     MergeHistograms == hists ==> MergeShiftedHistograms
-    MLEvaluation == cols ==> MergeMLEvaluation
+    MLEvaluation == cols =====> MergeMLEvaluation
 
     %% inference
-    MergeHistograms -- data hists --> CreateDatacards
-    MergeShiftedHistograms -- mc hists ---> CreateDatacards
+    MergeHistograms -- data hists ----> CreateDatacards
+    MergeShiftedHistograms -- mc hists --> CreateDatacards
     MergeHistograms -- data hists --> WritePyhfWorkspace
     MergeShiftedHistograms -- mc hists --> WritePyhfWorkspace
 
     %% tables
-    MergeHistograms -- data hists ----> CreateYieldTable
+    MergeShiftedHistograms -- hists ---> CreateYieldTable
 
     %% plots
-    MergeShiftedHistograms -- hists --> PlotShiftedVariables1D
+    MergeShiftedHistograms -- hists ---> PlotShiftedVariables1D
     PlotShiftedVariables1D -. wrapper .-> PlotShiftedVariablesPerProcess1D
     MergeHistograms -- hists --> PlotVariables2D
     PlotVariables2D -. wrapper .-> PlotVariablesPerProcess2D
     MergeHistograms -- hists --> PlotVariables1D
-    MergeMLEvaluation -. cols ...-> PlotMLResults
+    MergeMLEvaluation -. cols ....-> PlotMLResults
 
     subgraph Merging 1
         MergeSelectionStats
@@ -171,24 +171,23 @@ graph TD
         PlotCutflowVariablesPerProcess2D
     end
 
-    subgraph Results1
-        subgraph Inference
-            CreateDatacards
-            WritePyhfWorkspace
-        end
-
-        subgraph Tables
-            CreateYieldTable
-        end
-
-        subgraph Plots
+    subgraph Plots
         PlotShiftedVariables1D
         PlotShiftedVariablesPerProcess1D
         PlotVariables2D
         PlotVariablesPerProcess2D
         PlotVariables1D
         PlotMLResults
-        end
+        
+    end
+
+    subgraph Tables
+        CreateYieldTable
+    end
+
+    subgraph Inference
+        CreateDatacards
+        WritePyhfWorkspace
     end
 ```
 
