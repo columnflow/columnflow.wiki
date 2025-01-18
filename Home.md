@@ -75,7 +75,7 @@ graph TD
     class MergeMLEvaluation WF
 
     %% top part
-    GetDatasetLFNs -- lfns --> SelectEvents
+    GetDatasetLFNs -- lfns ---> SelectEvents
     GetDatasetLFNs -- lfns --> CalibrateEvents
     CalibrateEvents -. cols .-> SelectEvents
     SelectEvents -- masks --> ReduceEvents
@@ -140,9 +140,9 @@ graph TD
     MergeShiftedHistograms -- mc hists ---> PlotShiftedVariables1D
     MergeHistograms -- data hists ---> PlotShiftedVariables1D
     PlotShiftedVariables1D -. wrapper .-> PlotShiftedVariablesPerProcess1D
-    MergeHistograms -- hists --> PlotVariables2D
+    MergeHistograms == hists ==> PlotVariables2D
     PlotVariables2D -. wrapper .-> PlotVariablesPerProcess2D
-    MergeHistograms -- hists --> PlotVariables1D
+    MergeHistograms == hists ==> PlotVariables1D
     MergeMLEvaluation -. cols ...-> PlotMLResults
 
     subgraph Merging 1
@@ -181,7 +181,6 @@ graph TD
         PlotVariables1D
         PlotMLResults
         CreateYieldTable
-        
     end
 
     subgraph Inference
