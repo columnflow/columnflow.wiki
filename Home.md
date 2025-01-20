@@ -143,7 +143,7 @@ graph TD
     MergeHistograms -- hists --> PlotVariables2D
     PlotVariables2D -. wrapper .-> PlotVariablesPerProcess2D
     MergeHistograms -- hists --> PlotVariables1D
-    MergeMLEvaluation -. cols ...-> PlotMLResults
+    MergeMLEvaluation -- cols ----> PlotMLResults
 
     subgraph Merging 1
         MergeSelectionStats
