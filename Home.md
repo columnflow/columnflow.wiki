@@ -140,9 +140,9 @@ graph TD
     MergeShiftedHistograms -- mc hists ---> PlotShiftedVariables1D
     MergeHistograms -- data hists ---> PlotShiftedVariables1D
     PlotShiftedVariables1D -. wrapper .-> PlotShiftedVariablesPerProcess1D
-    MergeHistograms == hists ==> PlotVariables2D
+    MergeHistograms -. hists .-> PlotVariables2D
     PlotVariables2D -. wrapper .-> PlotVariablesPerProcess2D
-    MergeHistograms == hists ==> PlotVariables1D
+    MergeHistograms -. hists .-> PlotVariables1D
     MergeMLEvaluation -. cols ...-> PlotMLResults
 
     subgraph Merging 1
