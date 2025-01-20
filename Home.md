@@ -206,6 +206,7 @@ graph TD
         X0(X) --> D0{Decision}
         D0 -- yes --> Y0s(Y)
         D0 -- no --> Z0(Z)
+        D0 -- "either<br/>way" --> A0(A)
         class D0 DEC
     
         X1(X) -- "single<br />dep." ---> Y1(Y)
