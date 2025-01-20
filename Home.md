@@ -114,8 +114,8 @@ graph TD
     TrainDataSwitch -- yes --> PrepareMLEvents
     PrepareMLEvents == mlcols ==> MergeMLEvents
     PrepareMLEvents == stats ==> MergeMLStats
-    MergeMLEvents -. mlcols .-> MLTraining
-    MergeMLStats =. stats .=> MLTraining
+    MergeMLEvents == mlcols ==> MLTraining
+    MergeMLStats -. stats .-> MLTraining
     MLTraining -- model --> MLEvaluation
     TrainDataSwitch -- "either<br />way" --> MLEvaluation
     MLEvaluation -. cols ..-> CreateHistograms
