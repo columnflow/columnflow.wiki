@@ -112,9 +112,9 @@ graph TD
     ProduceColumns -. cols .-> TrainDataSwitch
     ProvideReducedEvents -- events --> TrainDataSwitch
     TrainDataSwitch -- yes --> PrepareMLEvents
-    PrepareMLEvents -. mlcols .-> MergeMLEvents
+    PrepareMLEvents == mlcols ==> MergeMLEvents
     PrepareMLEvents == stats ==> MergeMLStats
-    MergeMLEvents == mlcols ==> MLTraining
+    MergeMLEvents -. mlcols .-> MLTraining
     MergeMLStats -. stats .-> MLTraining
     MLTraining -- model --> MLEvaluation
     TrainDataSwitch -- "either<br />way" --> MLEvaluation
