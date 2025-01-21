@@ -79,7 +79,7 @@ graph TD
     class MergeMLEvaluation WF
 
     %% top part
-    GetDatasetLFNs -- lfns ---> SelectEvents
+    GetDatasetLFNs -- lfns --> SelectEvents
     GetDatasetLFNs -- lfns --> CalibrateEvents
     CalibrateEvents -. cols .-> SelectEvents
     SelectEvents -- masks --> ReduceEvents
