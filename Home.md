@@ -49,6 +49,7 @@ graph TD
     class SelectEvents WF
     class ReduceEvents WF
     class MergeReducedEvents WF
+    class MergeReductionStats WF
     class ProvideReducedEvents WF
     class ProduceColumns WF
     class UniteColumns WF
@@ -65,6 +66,7 @@ graph TD
     class PrepareMLEvents WF
     class MergeMLEvents WF
     class MLEvaluation WF
+    class MergeMLStats WF
     class MLTraining WF
     class MergeSelectionMasks WF
     class MergeSelectionStats WF
