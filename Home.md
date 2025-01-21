@@ -67,6 +67,7 @@ graph TD
     class MLEvaluation WF
     class MLTraining WF
     class MergeSelectionMasks WF
+    class MergeSelectionStats WF
     class CreateCutflowHistograms WF
     class PlotCutflow WF
     class PlotCutflowVariables1D WF
@@ -88,7 +89,6 @@ graph TD
 
     %% merging 1 left
     SelectEvents == stats ==> MergeSelectionStats
-    MergeSelectionStats -- stats --> MergeSelectionMasks
     SelectEvents == masks ==> MergeSelectionMasks
     SelectEvents == cols ==> MergeSelectionMasks
 
@@ -100,13 +100,14 @@ graph TD
     MergeReducedEvents == events ==> ProvideReducedEvents
 
     %% cutflow tasks
-    MergeSelectionMasks -- masks ---> CreateCutflowHistograms
+    MergeSelectionMasks -- masks ----> CreateCutflowHistograms
     CreateCutflowHistograms -- hists --> PlotCutflow
     CreateCutflowHistograms -- hists --> PlotCutflowVariables1D
     CreateCutflowHistograms -- hists --> PlotCutflowVariables2D
     PlotCutflowVariables2D -. wrapper .-> PlotCutflowVariablesPerProcess2D
 
     %% additional columns
+    MergeSelectionStats -- "<i>opt.</>" --> ProduceColumns
     ProvideReducedEvents -- events --> CreateHistograms
     ProvideReducedEvents -- events --> UniteColumns
     ProvideReducedEvents -- events --> ProduceColumns
