@@ -37,7 +37,8 @@ graph TD
     PlotVariables2D(PlotVariables2D)
     PlotVariablesPerProcess2D(PlotVariablesPerProcess2D)
     PlotShiftedVariables1D(PlotShiftedVariables1D)
-    PlotShiftedVariablesPerProcess1D(PlotShiftedVariablesPerProcess1D)
+    PlotShiftedVariablesPerShift1D(PlotShiftedVariablesPerShift1D)
+    PlotShiftedVariablesPerShiftAndProcess1D(PlotShiftedVariablesPerShiftAndProcess1D)
     PlotCutflow(PlotCutflow)
     PlotCutflowVariables1D(PlotCutflowVariables1D)
     PlotCutflowVariables2D(PlotCutflowVariables2D)
@@ -58,7 +59,9 @@ graph TD
     class PlotVariables2D WF
     class PlotVariablesPerProcess2D WF
     class PlotShiftedVariables1D WF
-    class PlotShiftedVariablesPerProcess1D WF
+    class PlotShiftedVariables1D TODO
+    class PlotShiftedVariablesPerShift1D WF
+    class PlotShiftedVariablesPerShiftAndProcess1D WF
     class PrepareMLEvents WF
     class MergeMLEvents WF
     class MLEvaluation WF
@@ -139,7 +142,9 @@ graph TD
     %% plots
     MergeShiftedHistograms -- mc hists ---> PlotShiftedVariables1D
     MergeHistograms -- "data hists<br/>TODO" ---> PlotShiftedVariables1D
-    PlotShiftedVariables1D -. wrapper .-> PlotShiftedVariablesPerProcess1D
+    MergeShiftedHistograms -- mc hists ---> PlotShiftedVariablesPerShift1D
+    MergeHistograms -- "data hists<br/>TODO" ---> PlotShiftedVariablesPerShift1D
+    PlotShiftedVariablesPerShift1D -. wrapper .-> PlotShiftedVariablesPerShiftAndProcess1D
     MergeHistograms -- hists --> PlotVariables2D
     PlotVariables2D -. wrapper .-> PlotVariablesPerProcess2D
     MergeHistograms -- hists --> PlotVariables1D
@@ -175,7 +180,8 @@ graph TD
 
     subgraph Plots & tables
         PlotShiftedVariables1D
-        PlotShiftedVariablesPerProcess1D
+        PlotShiftedVariablesPerShift1D
+        PlotShiftedVariablesPerShiftAndProcess1D
         PlotVariables2D
         PlotVariablesPerProcess2D
         PlotVariables1D
