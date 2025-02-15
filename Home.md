@@ -117,13 +117,13 @@ graph TD
     ProduceColumns -. cols .-> UniteColumns
     ProduceColumns -. cols .-> TrainDataSwitch
     ProvideReducedEvents -- events --> TrainDataSwitch
+    TrainDataSwitch -- "either<br />way" --> MLEvaluation
     TrainDataSwitch -- yes --> PrepareMLEvents
     PrepareMLEvents == mlcols ==> MergeMLEvents
     PrepareMLEvents == stats ==> MergeMLStats
     MergeMLEvents -. mlcols .-> MLTraining
     MergeMLStats -. stats .-> MLTraining
     MLTraining -- model --> MLEvaluation
-    TrainDataSwitch -- "either<br />way" --> MLEvaluation
     MLEvaluation -. cols ..-> CreateHistograms
     MLEvaluation -. cols ..-> UniteColumns
 
