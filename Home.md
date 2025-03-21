@@ -144,9 +144,9 @@ graph TD
 
     %% plots
     MergeShiftedHistograms -- mc hists ---> PlotShiftedVariables1D
-    MergeHistograms -- "data hists<br/>TODO" ---> PlotShiftedVariables1D
+    MergeHistograms -- data hists ---> PlotShiftedVariables1D
     MergeShiftedHistograms -- mc hists ---> PlotShiftedVariablesPerShift1D
-    MergeHistograms -- "data hists<br/>TODO" ---> PlotShiftedVariablesPerShift1D
+    MergeHistograms -- data hists ---> PlotShiftedVariablesPerShift1D
     PlotShiftedVariablesPerShift1D -. wrapper .-> PlotShiftedVariablesPerShiftAndProcess1D
     MergeHistograms -- hists --> PlotVariables2D
     PlotVariables2D -. wrapper .-> PlotVariablesPerProcess2D
