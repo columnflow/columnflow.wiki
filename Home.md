@@ -16,7 +16,7 @@ graph TD
     CreateCutflowHistograms(CreateCutflowHistograms)
     ReduceEvents(ReduceEvents)
     MergeReductionStats(MergeReductionStats)
-    MergeReducedEvents(MergedReducedEvents)
+    MergeReducedEvents(MergeReducedEvents)
     ProvideReducedEvents(ProvideReducedEvents)
     ProduceColumns(ProduceColumns)
     UniteColumns(UniteColumns)
