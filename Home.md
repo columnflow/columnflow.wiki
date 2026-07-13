@@ -31,7 +31,8 @@ graph TD
     MergeShiftedHistograms(MergeShiftedHistograms)
     MergeMLEvaluation(MergeMLEvaluation)
     CreateDatacards(CreateDatacards)
-    WritePyhfWorkspace(WritePyhfWorkspace)
+    CreatePyHFWorkspace(CreatePyHFWorkspace)
+    CreateHS3Model(CreateHS3Model)
     CreateYieldTable(CreateYieldTable)
     PlotVariables1D(PlotVariables1D)
     PlotVariables2D(PlotVariables2D)
@@ -77,7 +78,8 @@ graph TD
     class PlotCutflowVariablesPerProcess2D WF
     class CreateDatacards WF
     class TrainDataSwitch DEC
-    class WritePyhfWorkspace TODO
+    class CreatePyHFWorkspace TODO
+    class CreateHS3Model TODO
     class MergeMLEvaluation WF
 
     %% top part
@@ -135,8 +137,10 @@ graph TD
     %% inference
     MergeHistograms -- data hists ----> CreateDatacards
     MergeShiftedHistograms -- mc hists --> CreateDatacards
-    MergeHistograms -- data hists --> WritePyhfWorkspace
-    MergeShiftedHistograms -- mc hists --> WritePyhfWorkspace
+    MergeHistograms -- data hists --> CreatePyHFWorkspace
+    MergeShiftedHistograms -- mc hists --> CreatePyHFWorkspace
+    MergeHistograms -- data hists --> CreateHS3Model
+    MergeShiftedHistograms -- mc hists --> CreateHS3Model
 
     %% tables
     MergeHistograms -- data hists ---> CreateYieldTable
