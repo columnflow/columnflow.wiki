@@ -198,7 +198,8 @@ graph TD
 
     subgraph Inference
         CreateDatacards
-        WritePyhfWorkspace
+        CreatePyHFWorkspace
+        CreateHS3Model
     end
 ```
 
