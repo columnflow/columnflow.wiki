@@ -136,9 +136,9 @@ graph TD
     MLEvaluation == cols ==> MergeMLEvaluation
 
     %% inference
-    MergeShiftedHistograms -- hists --> CreateDatacards
-    MergeShiftedHistograms -- hists --> CreatePyHFWorkspace
-    MergeShiftedHistograms -- hists --> CreateHS3Model
+    MergeShiftedHistograms -- hists ---> CreateDatacards
+    MergeShiftedHistograms -- hists ---> CreatePyHFWorkspace
+    MergeShiftedHistograms -- hists ---> CreateHS3Model
 
     %% tables
     MergeHistograms -- data hists ---> CreateYieldTable
