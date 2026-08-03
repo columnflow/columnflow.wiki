@@ -38,6 +38,7 @@ graph TD
     PlotVariables2D(PlotVariables2D)
     PlotVariablesPerProcess2D(PlotVariablesPerProcess2D)
     PlotShiftedVariables1D(PlotShiftedVariables1D)
+    PlotShiftedVariablesFromModel1D(PlotShiftedVariablesFromModel1D)
     PlotShiftedVariablesPerShift1D(PlotShiftedVariablesPerShift1D)
     PlotShiftedVariablesPerShiftAndProcess1D(PlotShiftedVariablesPerShiftAndProcess1D)
     PlotCutflow(PlotCutflow)
@@ -61,7 +62,7 @@ graph TD
     class PlotVariables2D WF
     class PlotVariablesPerProcess2D WF
     class PlotShiftedVariables1D WF
-    class PlotShiftedVariables1D TODO
+    class PlotShiftedVariablesFromModel1D WF
     class PlotShiftedVariablesPerShift1D WF
     class PlotShiftedVariablesPerShiftAndProcess1D WF
     class PrepareMLEvents WF
@@ -135,12 +136,9 @@ graph TD
     MLEvaluation == cols ==> MergeMLEvaluation
 
     %% inference
-    MergeHistograms -- data hists ----> CreateDatacards
-    MergeShiftedHistograms -- mc hists --> CreateDatacards
-    MergeHistograms -- data hists --> CreatePyHFWorkspace
-    MergeShiftedHistograms -- mc hists --> CreatePyHFWorkspace
-    MergeHistograms -- data hists --> CreateHS3Model
-    MergeShiftedHistograms -- mc hists --> CreateHS3Model
+    MergeShiftedHistograms -- hists --> CreateDatacards
+    MergeShiftedHistograms -- hists --> CreatePyHFWorkspace
+    MergeShiftedHistograms -- hists --> CreateHS3Model
 
     %% tables
     MergeHistograms -- data hists ---> CreateYieldTable
@@ -152,6 +150,7 @@ graph TD
     MergeShiftedHistograms -- mc hists ---> PlotShiftedVariablesPerShift1D
     MergeHistograms -- data hists ---> PlotShiftedVariablesPerShift1D
     PlotShiftedVariablesPerShift1D -. wrapper .-> PlotShiftedVariablesPerShiftAndProcess1D
+    MergeShiftedHistograms -- hists ---> PlotShiftedVariablesFromModel1D
     MergeHistograms -- hists --> PlotVariables2D
     PlotVariables2D -. wrapper .-> PlotVariablesPerProcess2D
     MergeHistograms -- hists --> PlotVariables1D
@@ -189,6 +188,7 @@ graph TD
         PlotShiftedVariables1D
         PlotShiftedVariablesPerShift1D
         PlotShiftedVariablesPerShiftAndProcess1D
+        PlotShiftedVariablesFromModel1D
         PlotVariables2D
         PlotVariablesPerProcess2D
         PlotVariables1D
