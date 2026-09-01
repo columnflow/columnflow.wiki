@@ -30,7 +30,7 @@ graph TD
     MergeHistograms(MergeHistograms)
     MergeShiftedHistograms(MergeShiftedHistograms)
     MergeMLEvaluation(MergeMLEvaluation)
-    CreateDatacards(CreateDatacards)
+    CreateDatacards(cms.CreateDatacards)
     CreatePyHFWorkspace(CreatePyHFWorkspace)
     CreateHS3Model(CreateHS3Model)
     CreateYieldTable(CreateYieldTable)
