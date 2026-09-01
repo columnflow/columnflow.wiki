@@ -30,7 +30,7 @@ graph TD
     MergeHistograms(MergeHistograms)
     MergeShiftedHistograms(MergeShiftedHistograms)
     MergeMLEvaluation(MergeMLEvaluation)
-    CreateDatacards(cms.CreateDatacards)
+    CreateDatacards("cms.CreateDatacards")
     CreatePyHFWorkspace(CreatePyHFWorkspace)
     CreateHS3Model(CreateHS3Model)
     CreateYieldTable(CreateYieldTable)
@@ -46,6 +46,7 @@ graph TD
     PlotCutflowVariables2D(PlotCutflowVariables2D)
     PlotCutflowVariablesPerProcess2D(PlotCutflowVariablesPerProcess2D)
     PlotMLResults(PlotMLResults)
+    PlotPostfitFromModel1D("cms.PlotPostfitFromModel1D")
 
     class CalibrateEvents WF
     class SelectEvents WF
@@ -194,6 +195,7 @@ graph TD
         PlotVariables1D
         PlotMLResults
         CreateYieldTable
+        PlotPostfitFromModel1D
     end
 
     subgraph Inference
