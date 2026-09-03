@@ -47,6 +47,7 @@ graph TD
     PlotCutflowVariablesPerProcess2D("cf.PlotCutflowVariablesPerProcess2D")
     PlotMLResults("cf.PlotMLResults")
     PlotPostfitFromModel1D("cf.cms.PlotPostfitFromModel1D")
+    CheckCATUpdates("cf.cms.CheckCATUpdates")
 
     class CalibrateEvents WF
     class SelectEvents WF
@@ -199,7 +200,6 @@ graph TD
     end
 
     subgraph Inference
-        
         CreatePyHFWorkspace
         CreateHS3Model
     end
@@ -207,6 +207,7 @@ graph TD
     subgraph cms
         CreateDatacards
         PlotPostfitFromModel1D
+        CheckCATUpdates
     end
 ```
 
