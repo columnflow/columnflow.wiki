@@ -8,45 +8,45 @@ graph TD
     classDef TODO fill: #f17925
     classDef DEC fill: #0aacfc
 
-    GetDatasetLFNs(GetDatasetLFNs)
-    CalibrateEvents(CalibrateEvents)
-    SelectEvents(SelectEvents)
-    MergeSelectionMasks(MergeSelectionMasks)
-    MergeSelectionStats(MergeSelectionStats)
-    CreateCutflowHistograms(CreateCutflowHistograms)
-    ReduceEvents(ReduceEvents)
-    MergeReductionStats(MergeReductionStats)
-    MergeReducedEvents(MergeReducedEvents)
-    ProvideReducedEvents(ProvideReducedEvents)
-    ProduceColumns(ProduceColumns)
-    UniteColumns(UniteColumns)
-    CreateHistograms(CreateHistograms)
+    GetDatasetLFNs("cf.GetDatasetLFNs")
+    CalibrateEvents("cf.CalibrateEvents")
+    SelectEvents("cf.SelectEvents")
+    MergeSelectionMasks("cf.MergeSelectionMasks")
+    MergeSelectionStats("cf.MergeSelectionStats")
+    CreateCutflowHistograms("cf.CreateCutflowHistograms")
+    ReduceEvents("cf.ReduceEvents")
+    MergeReductionStats("cf.MergeReductionStats")
+    MergeReducedEvents("cf.MergeReducedEvents")
+    ProvideReducedEvents("cf.ProvideReducedEvents")
+    ProduceColumns("cf.ProduceColumns")
+    UniteColumns("cf.UniteColumns")
+    CreateHistograms("cf.CreateHistograms")
     TrainDataSwitch{Used in<br />training?}
-    PrepareMLEvents(PrepareMLEvents)
-    MergeMLEvents(MergeMLEvents)
-    MergeMLStats(MergeMLStats)
-    MLTraining(MLTraining)
-    MLEvaluation(MLEvaluation)
-    MergeHistograms(MergeHistograms)
-    MergeShiftedHistograms(MergeShiftedHistograms)
-    MergeMLEvaluation(MergeMLEvaluation)
-    CreateDatacards("cms.CreateDatacards")
-    CreatePyHFWorkspace(CreatePyHFWorkspace)
-    CreateHS3Model(CreateHS3Model)
-    CreateYieldTable(CreateYieldTable)
-    PlotVariables1D(PlotVariables1D)
-    PlotVariables2D(PlotVariables2D)
-    PlotVariablesPerProcess2D(PlotVariablesPerProcess2D)
-    PlotShiftedVariables1D(PlotShiftedVariables1D)
-    PlotShiftedVariablesFromModel1D(PlotShiftedVariablesFromModel1D)
-    PlotShiftedVariablesPerShift1D(PlotShiftedVariablesPerShift1D)
-    PlotShiftedVariablesPerShiftAndProcess1D(PlotShiftedVariablesPerShiftAndProcess1D)
-    PlotCutflow(PlotCutflow)
-    PlotCutflowVariables1D(PlotCutflowVariables1D)
-    PlotCutflowVariables2D(PlotCutflowVariables2D)
-    PlotCutflowVariablesPerProcess2D(PlotCutflowVariablesPerProcess2D)
-    PlotMLResults(PlotMLResults)
-    PlotPostfitFromModel1D("cms.PlotPostfitFromModel1D")
+    PrepareMLEvents("cf.PrepareMLEvents")
+    MergeMLEvents("cf.MergeMLEvents")
+    MergeMLStats("cf.MergeMLStats")
+    MLTraining("cf.MLTraining")
+    MLEvaluation("cf.MLEvaluation")
+    MergeHistograms("cf.MergeHistograms")
+    MergeShiftedHistograms("cf.MergeShiftedHistograms")
+    MergeMLEvaluation("cf.MergeMLEvaluation")
+    CreateDatacards("cf.cms.CreateDatacards")
+    CreatePyHFWorkspace("cf.CreatePyHFWorkspace")
+    CreateHS3Model("cf.CreateHS3Model")
+    CreateYieldTable("cf.CreateYieldTable")
+    PlotVariables1D("cf.PlotVariables1D")
+    PlotVariables2D("cf.PlotVariables2D")
+    PlotVariablesPerProcess2D("cf.PlotVariablesPerProcess2D")
+    PlotShiftedVariables1D("cf.PlotShiftedVariables1D")
+    PlotShiftedVariablesFromModel1D("cf.PlotShiftedVariablesFromModel1D")
+    PlotShiftedVariablesPerShift1D("cf.PlotShiftedVariablesPerShift1D")
+    PlotShiftedVariablesPerShiftAndProcess1D("cf.PlotShiftedVariablesPerShiftAndProcess1D")
+    PlotCutflow("cf.PlotCutflow")
+    PlotCutflowVariables1D("cf.PlotCutflowVariables1D")
+    PlotCutflowVariables2D("cf.PlotCutflowVariables2D")
+    PlotCutflowVariablesPerProcess2D("cf.PlotCutflowVariablesPerProcess2D")
+    PlotMLResults("cf.PlotMLResults")
+    PlotPostfitFromModel1D("cf.cms.PlotPostfitFromModel1D")
 
     class CalibrateEvents WF
     class SelectEvents WF
@@ -140,6 +140,7 @@ graph TD
     MergeShiftedHistograms -- hists ---> CreateDatacards
     MergeShiftedHistograms -- hists ---> CreatePyHFWorkspace
     MergeShiftedHistograms -- hists ---> CreateHS3Model
+    CreateDatacards -. "via combine<br/>& Harvester" .-> PlotPostfitFromModel1D
 
     %% tables
     MergeHistograms -- data hists ---> CreateYieldTable
@@ -195,13 +196,17 @@ graph TD
         PlotVariables1D
         PlotMLResults
         CreateYieldTable
-        PlotPostfitFromModel1D
     end
 
     subgraph Inference
-        CreateDatacards
+        
         CreatePyHFWorkspace
         CreateHS3Model
+    end
+
+    subgraph cms
+        CreateDatacards
+        PlotPostfitFromModel1D
     end
 ```
 
